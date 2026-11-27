@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Detection | ColorVision</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">ColorVision<span>.</span></a>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a class="active" href="/detection">Detection</a>
+        <a href="/tracking">Tracking</a>
+        <a href="/analytics">Analytics</a>
+    </div>
+</nav>
+
+<main class="page-container">
+
+    <div class="page-heading">
+        <span class="tag">SECTION 02</span>
+        <h1>Live Color Detection</h1>
+        <p>Select a color and identify matching objects using your webcam.</p>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="panel video-panel">
+            <div class="panel-header">
+                <h2>Webcam Preview</h2>
+                <span class="live-indicator">● LIVE</span>
+            </div>
+
+            <img src="/video_feed" class="video-feed" alt="Live webcam feed">
+
+            <p class="help-text">
+                Keep an object of the selected color in front of your camera.
+            </p>
+        </div>
+
+        <div class="panel control-panel">
+            <h2>Detection Controls</h2>
+            <p>Select the target color.</p>
+
+            <div class="color-options">
+                <button class="color-btn selected"
+                        data-color="red">
+                    <span class="color-dot red-dot"></span>
+                    Red
+                </button>
+
+                <button class="color-btn"
+                        data-color="green">
+                    <span class="color-dot green-dot"></span>
+                    Green
+                </button>
+
+                <button class="color-btn"
+                        data-color="blue">
+                    <span class="color-dot blue-dot"></span>
+                    Blue
+                </button>
+            </div>
+
+            <div class="stat-box">
+                <span>Current Color</span>
+                <h3 id="currentColor">RED</h3>
+            </div>
+
+            <div class="stat-box">
+                <span>Detected Objects</span>
+                <h3 id="objectCount">0</h3>
+            </div>
+
+            <div class="status-box">
+                <span class="status-dot"></span>
+                Detection system active
+            </div>
+        </div>
+
+    </div>
+
+    <div class="panel information-panel">
+        <h2>How It Works</h2>
+        <p>
+            The system converts webcam frames into HSV color space,
+            applies a color mask, identifies matching contours and
+            highlights detected objects with bounding boxes.
+        </p>
+    </div>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

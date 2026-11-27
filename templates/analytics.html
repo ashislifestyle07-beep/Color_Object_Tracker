@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics | ColorVision</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">ColorVision<span>.</span></a>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/detection">Detection</a>
+        <a href="/tracking">Tracking</a>
+        <a class="active" href="/analytics">Analytics</a>
+    </div>
+</nav>
+
+<main class="page-container">
+
+    <div class="page-heading">
+        <span class="tag">SECTION 04</span>
+        <h1>Detection Analytics</h1>
+        <p>Monitor your live detection activity and system performance.</p>
+    </div>
+
+    <div class="analytics-grid">
+
+        <div class="stat-card">
+            <span>Total Processed Frames</span>
+            <h2 id="totalFrames">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Total Detection Events</span>
+            <h2 id="totalDetections">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Current Objects</span>
+            <h2 id="analyticsObjects">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Selected Color</span>
+            <h2 id="analyticsColor">RED</h2>
+        </div>
+
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h2>Recent Detection History</h2>
+            <button class="btn btn-small" id="resetHistory">
+                Reset History
+            </button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Object ID</th>
+                        <th>Color</th>
+                        <th>X Position</th>
+                        <th>Y Position</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+
+                <tbody id="historyTable">
+                    <tr>
+                        <td colspan="5">No detection history available.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Project Information</h2>
+        <p>
+            The analytics section displays information collected
+            during the current running session. Statistics are
+            maintained by the Flask backend.
+        </p>
+    </div>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

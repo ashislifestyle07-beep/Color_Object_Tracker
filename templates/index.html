@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ColorVision | Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">ColorVision<span>.</span></a>
+    <div class="nav-links">
+        <a class="active" href="/">Home</a>
+        <a href="/detection">Detection</a>
+        <a href="/tracking">Tracking</a>
+        <a href="/analytics">Analytics</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="tag">COMPUTER VISION TECHNOLOGY</span>
+        <h1>Color Detection & <span>Object Tracker</span></h1>
+
+        <p>
+            Experience real-time color recognition and object tracking
+            through advanced computer vision technology.
+            Detect red, green and blue objects using your webcam.
+        </p>
+
+        <a href="/detection" class="btn">Start Detection →</a>
+        <a href="/tracking" class="btn btn-outline">Explore Tracking</a>
+    </div>
+
+    <div class="visual">
+        <div class="scan-line"></div>
+        <div class="circle red"></div>
+        <div class="circle green"></div>
+        <div class="circle blue"></div>
+        <h3>LIVE COLOR ANALYSIS</h3>
+        <p>Computer Vision System</p>
+    </div>
+</section>
+
+<section class="features">
+    <div class="section-heading">
+        <span class="tag">OUR CAPABILITIES</span>
+        <h2>Explore Our Features</h2>
+        <p>Everything you need for real-time object recognition.</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-icon">🎨</div>
+            <h3>Color Detection</h3>
+            <p>Detect objects based on red, green and blue colors.</p>
+            <a href="/detection">Explore Detection →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🎯</div>
+            <h3>Object Tracking</h3>
+            <p>Track detected objects and view their coordinates.</p>
+            <a href="/tracking">Explore Tracking →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📊</div>
+            <h3>Analytics</h3>
+            <p>Monitor detection statistics and recent activity.</p>
+            <a href="/analytics">View Analytics →</a>
+        </div>
+    </div>
+</section>
+
+<section class="about">
+    <span class="tag">ABOUT THE PROJECT</span>
+    <h2>Intelligent Vision. Real-Time Results.</h2>
+    <p>
+        This project uses Python, Flask, OpenCV and NumPy to process
+        webcam frames, identify selected colors and track objects
+        through their positions.
+    </p>
+</section>
+
+<footer>
+    <h3>ColorVision.</h3>
+    <p>Color Detection and Object Tracker | 2026</p>
+</footer>
+
+</body>
+</html>

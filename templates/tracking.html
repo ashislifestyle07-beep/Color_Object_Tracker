@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object Tracking | ColorVision</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">ColorVision<span>.</span></a>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/detection">Detection</a>
+        <a class="active" href="/tracking">Tracking</a>
+        <a href="/analytics">Analytics</a>
+    </div>
+</nav>
+
+<main class="page-container">
+
+    <div class="page-heading">
+        <span class="tag">SECTION 03</span>
+        <h1>Object Tracking</h1>
+        <p>Monitor the position and movement of detected objects.</p>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="panel video-panel">
+            <div class="panel-header">
+                <h2>Tracking Preview</h2>
+                <span class="live-indicator">● LIVE</span>
+            </div>
+
+            <img src="/video_feed" class="video-feed" alt="Object tracking webcam feed">
+        </div>
+
+        <div class="panel control-panel">
+            <h2>Tracking Controls</h2>
+
+            <div class="form-group">
+                <label>Select Tracking Color</label>
+
+                <select id="trackingColor">
+                    <option value="red">Red</option>
+                    <option value="green">Green</option>
+                    <option value="blue">Blue</option>
+                </select>
+            </div>
+
+            <div class="stat-box">
+                <span>Objects Currently Detected</span>
+                <h3 id="trackingCount">0</h3>
+            </div>
+
+            <div class="stat-box">
+                <span>Tracking Status</span>
+                <h3 id="trackingStatus">Active</h3>
+            </div>
+
+            <button class="btn full-btn" id="toggleTracking">
+                Pause Tracking
+            </button>
+
+            <p class="help-text">
+                Object IDs are assigned based on their detected positions.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="panel">
+        <h2>Object Coordinates</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Object ID</th>
+                        <th>Color</th>
+                        <th>X Coordinate</th>
+                        <th>Y Coordinate</th>
+                    </tr>
+                </thead>
+
+                <tbody id="coordinateTable">
+                    <tr>
+                        <td colspan="4">Waiting for objects...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
